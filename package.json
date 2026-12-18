@@ -1,0 +1,19 @@
+{
+  "name": "web-portfolio",
+  "private": true,
+  "scripts": {
+    "css": "tailwindcss -i styles/tailwind.css -o web/styles/app.css",
+    "predev": "npm run css",
+    "dev": "concurrently --kill-others --names css,jaspr \"npm run css -- --watch=always\" \"sh tool/jaspr.sh serve\"",
+    "build": "npm run css -- --minify && sh tool/jaspr.sh build",
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@tailwindcss/cli": "^4.3.5",
+    "concurrently": "^10.1.0",
+    "pixelmatch": "^8.0.0",
+    "pngjs": "^7.0.0",
+    "tailwindcss": "^4.3.5"
+  }
+}

@@ -1,0 +1,143 @@
+@import "tailwindcss" source(none);
+@source "../lib";
+
+@font-face {
+  font-family: Outfit;
+  src: url("/assets/fonts/outfit.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: Outfit, sans-serif;
+  --color-ink: #0e0e0e;
+  --color-muted: #8a8a8a;
+  --color-line: #e5e5e5;
+  --color-panel: #f6f6f6;
+  --color-copy: #6b6b6b;
+  --spacing-gutter: 20px;
+  --spacing-wide: 80px;
+  --container-content: 1280px;
+  --radius-pill: 999px;
+  --shadow-menu: 0 12px 32px rgb(0 0 0 / 12%);
+  --text-display: 80px;
+  --text-display--line-height: 88px;
+  --text-label: 12px;
+  --text-label--line-height: 15px;
+  --tracking-label: 0.2em;
+  --breakpoint-wide: 64rem;
+}
+
+@layer base {
+  body {
+    @apply font-sans text-ink bg-white;
+  }
+  button:enabled,
+  a[href] {
+    cursor: pointer;
+  }
+  :disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      scroll-behavior: auto !important;
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+}
+
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-[1440px] px-gutter wide:px-[min(5.55556vw,80px)];
+  }
+  .eyebrow {
+    @apply text-[11px]/[14px] wide:text-label tracking-label font-medium;
+  }
+  summary {
+    list-style: none;
+    cursor: pointer;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  @media (width < 64rem) {
+    body:has(.mobile-menu[open]) {
+      overflow: hidden;
+    }
+  }
+}
+
+@layer components {
+  .shade {
+    @apply absolute inset-0 -z-10;
+    background: linear-gradient(
+      rgb(0 0 0 / 15%),
+      rgb(0 0 0 / 30%),
+      rgb(0 0 0 / 78%)
+    );
+  }
+  .project {
+    @apply relative isolate flex flex-col items-start justify-end bg-ink text-white px-gutter pb-8 wide:pb-wide wide:px-[max(5.55556vw,50%-640px)];
+  }
+  .card-action {
+    @apply flex items-center font-medium text-[10px]/[13px] tracking-label gap-2 px-[18px] py-3 wide:text-label wide:gap-2.5 wide:px-7 wide:py-4;
+  }
+  .filters {
+    @apply flex overflow-x-auto gap-2 px-gutter pb-7 wide:px-0 wide:pb-0;
+    scrollbar-width: none;
+  }
+  .filters button {
+    @apply rounded-pill border border-[#d9d9d9] py-[9px] px-4 wide:py-2.5 wide:px-5 whitespace-nowrap font-medium tracking-[0.18em] text-[10px]/[13px] wide:text-[11px]/[14px];
+  }
+  .filters button[aria-pressed="true"] {
+    @apply bg-ink text-white border-ink;
+  }
+  .form-label {
+    @apply font-medium text-[10px]/[13px] wide:text-[11px]/[14px] tracking-label text-muted;
+  }
+}
+@layer components {
+  .filters {
+    @apply mx-auto max-w-[1440px] wide:px-[min(5.55556vw,80px)] wide:pb-14;
+  }
+  .filters button:focus-visible {
+    outline-offset: -4px;
+  }
+  .gallery-photo {
+    min-width: 0;
+  }
+  .viewer {
+    margin: auto;
+    background: transparent;
+    color: white;
+  }
+  .viewer::backdrop {
+    background: #0e0e0e;
+  }
+  .viewer img {
+    max-height: 90dvh;
+    max-width: 95vw;
+    object-fit: contain;
+  }
+  .viewer button {
+    position: fixed;
+    top: 12px;
+    right: 12px;
+    width: 48px;
+    height: 48px;
+    font-size: 24px;
+    background: #0e0e0e;
+  }
+  body:has(.viewer[open]) {
+    overflow: hidden;
+  }
+}
