@@ -22,11 +22,15 @@ Component aboutIntro() => variants(
         alt: "Faris Anugrah with a camera",
         classes: "object-cover w-full min-w-0 h-[440px]",
       ),
-      const p(classes: "text-ink w-full text-[22px]/[30px] font-light", [
-        .text(
-          "A Yogyakarta-based filmmaker and photographer who loves loud stages, honest faces and the quiet seconds before the lights go down.",
-        ),
-      ]),
+      const p(
+        classes:
+            "text-ink w-full text-[22px]/[30px] font-light tracking-[-0.005em]",
+        [
+          .text(
+            "A Yogyakarta-based filmmaker and photographer who loves loud stages, honest faces and the quiet seconds before the lights go down.",
+          ),
+        ],
+      ),
       const p(classes: "text-copy w-full text-[15px]/[24px] font-normal", [
         .text(
           "For six years I've directed aftermovies, music videos and brand films, and photographed bands on tour and festivals across Indonesia.",
