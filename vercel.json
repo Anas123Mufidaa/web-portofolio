@@ -1,6 +1,8 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
+  "installCommand": "npm ci --include=dev",
+  "buildCommand": "sh tool/vercel_build.sh",
   "outputDirectory": "build/jaspr",
   "trailingSlash": false,
   "cleanUrls": true

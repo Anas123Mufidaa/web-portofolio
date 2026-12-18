@@ -1,15 +1,24 @@
-# Static deployment
+# Auto-deploy Vercel
 
-The portfolio workflow uses Ubuntu, Dart 3.13.0, Jaspr CLI 0.23.5 and Node 24. It creates the site before contacting Vercel. Vercel needs no Dart runtime. Keep automatic Vercel Git deployment disabled if publication must remain manual.
+Gunakan integrasi Git di proyek Vercel `web-portofolio-faris`. Repo GitHub yang terhubung adalah `Anas123Mufidaa/web-portofolio`. Tidak perlu membuat proyek baru atau menambahkan token Vercel ke GitHub untuk jalur ini.
 
-1. Configure the GitHub repository variable `SITE_URL` with the approved HTTPS origin, without a page path. It is read at build time. The local fallback generates a localhost sitemap and omits canonical links. Never publish that fallback.
-2. Set the production environment secrets `VERCEL_TOKEN`, `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID` in GitHub. Require environment approval to restrict who can publish.
-3. Pull requests and pushes run verification only. Check the test report, confirm photos and contact data, review the pending integrations, and obtain publication approval.
-4. After approval only, run the Portfolio workflow on the default branch with the publish checkbox selected. It downloads the verified artifact into `.vercel/output` and uses the Vercel CLI with prebuilt output. No production command has been executed during implementation.
-5. Check the nine canonical paths and redirects, social cards, sitemap and asset loading. If needed, promote the previous verified deployment from the Vercel dashboard.
+## Pengaturan sekali saja
 
-## Local verification
+1. Di Vercel, periksa **Settings → Git** dan koneksi ke repo. Pastikan **Production** melacak branch `main`.
+2. Pilih preset **Other**, root direktori repo, dan Node.js 24.x. Biarkan perintah instalasi, build, dan direktori output mengikuti [vercel.json](../vercel.json).
+3. Aktifkan variabel sistem Vercel. Untuk menetapkan domain utama secara eksplisit, isi `SITE_URL` dengan origin HTTPS tanpa path. Jika kosong, skrip memakai `VERCEL_PROJECT_PRODUCTION_URL`, kemudian `VERCEL_URL`. Nilai ini dipakai untuk canonical, Open Graph, robots dan sitemap.
+4. Setelah siap menerbitkan, push perubahan ke branch fitur untuk menguji Preview, lalu merge ke `main` untuk memicu Production. Redeploy commit lama akan mengulang konfigurasi yang lama.
 
-Run `SITE_URL=https://portfolio.example npm run build` for a reserved example-domain test. Use the actual approved origin for release. The Dart finalizer checks per-route HTML, local targets and metadata, removes package fixtures and internal build metadata, and writes the sitemap. The subsequent `dart run tool/prepare_vercel.dart` packages static files and explicit page routes in `build/vercel-output/`. The root vercel.json records the static directory and URL convention. CI uses the generated [Build Output API](https://vercel.com/docs/build-output-api/v3) configuration and [prebuilt deployment](https://vercel.com/docs/cli/deploy).
+## Cara kerja
 
-GitHub-hosted verification and Vercel routing remain untested externally. The workspace had no Git repository or configured production domain. No remote, commit, push or deployment was created.
+Vercel menjalankan `npm ci --include=dev`, lalu `sh tool/vercel_build.sh`. Skrip mengunduh Dart 3.13.0 dari arsip resmi, memeriksa SHA-256, memasang dependensi sesuai lockfile dan mengaktifkan Jaspr CLI 0.23.5. Perintah `npm run build` mengompilasi CSS, membangun Jaspr dan memeriksa 9 halaman di `build/jaspr/`.
+
+Jika muncul `dart: command not found`, periksa commit dan root repo pada deployment. Log harus memuat `Installing Dart 3.13.0` sebelum build Tailwind. Periksa halaman utama, `/film/nada-senja`, `/band/arunika`, `/event/nada-senja` dan `/sitemap.xml` pada URL Preview.
+
+## GitHub Actions
+
+Workflow Portfolio menjalankan pemeriksaan terpisah. Vercel Git tidak otomatis menunggu hasil tes GitHub. Jika hasil tes wajib lulus sebelum produksi, terapkan aturan branch yang mewajibkan pull request dan status `verify` sebelum merge ke `main`.
+
+Opsi publish manual di workflow tetap tersedia sebagai cadangan. Jalur manual membutuhkan variabel repo `SITE_URL` serta secrets environment production `VERCEL_TOKEN`, `VERCEL_ORG_ID` dan `VERCEL_PROJECT_ID`. Jangan gunakan publish manual sekaligus dengan deploy Git untuk commit yang sama.
+
+Referensi [Vercel Git](https://vercel.com/docs/git), [konfigurasi build](https://vercel.com/docs/project-configuration/vercel-json), [variabel sistem](https://vercel.com/docs/environment-variables/system-environment-variables).
